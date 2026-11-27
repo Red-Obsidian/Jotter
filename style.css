@@ -1,0 +1,38 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fafafa;--card:#fff;--ink:#1a1a22;--mute:#6b6b78;--accent:#4f46e5;--on:#fff;--accent2:#e0e7ff;--line:#e2e2ea;
+--font:system-ui,-apple-system,"Segoe UI",sans-serif;--head:var(--font);--bw:1px;--r:12px;--sh:none;--bgi:none}
+*,*::before,*::after{box-sizing:inherit}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151b;--card:#1e1e27;--ink:#ececf3;--mute:#9a9aab;--accent:#8b85ff;--on:#12121a;--accent2:#2b2b45;--line:#33333f}}
+:root[data-theme="skater"]{--bg:#101010;--card:#1b1b1b;--ink:#f3f3f3;--mute:#a0a0a0;--accent:#b6ff00;--on:#101010;--accent2:#ff6a00;--line:#b6ff00;--font:"Trebuchet MS",Verdana,sans-serif;--head:Impact,"Arial Black",sans-serif;--bw:2px;--r:2px;--sh:4px 4px 0 #ff6a00;--bgi:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.035) 14px 16px)}
+:root[data-theme="classic"]{--bg:#f4efe4;--card:#fffdf7;--ink:#1c2a47;--mute:#6a7288;--accent:#1c2a47;--on:#fffdf7;--accent2:#f0cfcf;--line:#c9c2b0;--font:Georgia,"Times New Roman",serif;--head:Georgia,serif;--r:4px;--bgi:repeating-linear-gradient(90deg,transparent 0 22px,rgba(28,42,71,.05) 22px 24px)}
+:root[data-theme="comic"]{--bg:#ffe94d;--card:#fff;--ink:#111;--mute:#444;--accent:#e63946;--on:#fff;--accent2:#bfe0ff;--line:#111;--font:"Comic Sans MS","Chalkboard SE","Comic Neue",sans-serif;--head:"Comic Sans MS","Chalkboard SE",sans-serif;--bw:3px;--r:10px;--sh:5px 5px 0 #111;--bgi:radial-gradient(rgba(230,57,70,.28) 1.5px,transparent 2px);--bgs:14px 14px}
+body{margin:0;background:var(--bg) var(--bgi);background-size:var(--bgs,auto);color:var(--ink);font:16px/1.5 var(--font);min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+h1{font-size:2rem}
+:root[data-theme="skater"] h1,:root[data-theme="skater"] h2{text-transform:uppercase;letter-spacing:.04em}
+:root[data-theme="comic"] h1{transform:rotate(-2deg);display:inline-block;background:var(--accent);color:#fff;padding:2px 12px;border:var(--bw) solid #111;box-shadow:var(--sh)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:14px}
+input,textarea,select,button{font:inherit;color:inherit}
+input[type=text],textarea,select{width:100%;padding:10px;background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:8px}
+textarea{min-height:120px;resize:vertical}
+button{cursor:pointer;padding:8px 14px;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r)}
+button.pri{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+button.danger{border-color:#d33;color:#d33}
+:root[data-theme="comic"] button,:root[data-theme="skater"] button{box-shadow:3px 3px 0 var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs button{border-radius:var(--r)}.tabs .on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent2);border:1px solid var(--line);font-size:.8rem;margin:2px 4px 2px 0}
+:root[data-theme="skater"] .chip{color:#101010}
+.high{background:#ffb4b4;color:#600}.med{background:#ffe29a;color:#503a00}.low{background:#c9f0c9;color:#143d14}
+.note h3{font-size:1.15rem;margin-bottom:4px}.note p{margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.group{font-family:var(--head);margin:18px 0 8px;font-size:1.05rem}
+.mute{color:var(--mute);font-size:.9rem}
+.hide{display:none!important}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.overlay .card{max-width:420px;width:100%;margin:0}
+label.opt{display:flex;gap:8px;align-items:center;margin:4px 0}
+.themes button{padding:6px 12px}
+.themes .on{background:var(--accent);color:var(--on)}

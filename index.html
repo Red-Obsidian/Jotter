@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jotter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Jotter</h1>
+  <button id="themeBtn" aria-expanded="false">Theme</button>
+</header>
+
+<section class="card hide" id="themePanel">
+  <div class="row themes" id="themeRow"></div>
+  <div id="customBox" class="hide" style="margin-top:10px">
+    <div class="row">
+      <label>Background <input type="color" id="cBg" value="#f0f4ff"></label>
+      <label>Accent <input type="color" id="cAcc" value="#0f766e"></label>
+      <label>Text <input type="color" id="cInk" value="#111111"></label>
+    </div>
+    <select id="cFont" style="margin-top:8px">
+      <option value="system-ui,sans-serif">Clean sans</option>
+      <option value="Georgia,serif">Serif</option>
+      <option value='"Courier New",monospace'>Typewriter</option>
+      <option value='"Comic Sans MS","Chalkboard SE",sans-serif'>Playful</option>
+    </select>
+  </div>
+</section>
+
+<section class="card" id="composer">
+  <input type="text" id="title" placeholder="Title (leave blank and I will name it)">
+  <textarea id="text" placeholder="Write anything. Messy is fine."></textarea>
+  <div class="row"><button class="pri" id="scan">Scan note</button><span class="mute" id="msg"></span></div>
+</section>
+
+<section class="card hide" id="review">
+  <h2>Here is what I found</h2>
+  <p class="mute">Suggested title</p>
+  <input type="text" id="rTitle">
+  <div id="rChips"></div>
+  <label class="opt"><input type="radio" name="mode" value="asis" checked> Keep it as is</label>
+  <label class="opt"><input type="radio" name="mode" value="org"> Organize it (reword so it makes sense)</label>
+  <div id="orgOpts" class="hide" style="margin-left:24px">
+    <label class="opt"><input type="radio" name="style" value="clean" checked> Clean it up</label>
+    <label class="opt"><input type="radio" name="style" value="bullets"> Bullet points</label>
+    <label class="opt"><input type="radio" name="style" value="short"> Short summary</label>
+    <p class="mute" style="margin:8px 0 2px">Also show labels:</p>
+    <label class="opt"><input type="checkbox" value="date" checked> Date</label>
+    <label class="opt"><input type="checkbox" value="importance" checked> Importance</label>
+    <label class="opt"><input type="checkbox" value="topic" checked> Topic</label>
+    <p class="mute" style="margin:8px 0 2px">Reword using:</p>
+    <label class="opt"><input type="radio" name="engine" value="ai" checked> Smart (small AI on your device; first use downloads about 400 MB)</label>
+    <label class="opt"><input type="radio" name="engine" value="local"> Basic (instant, simple rules)</label>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="save">Save to this device</button><button id="cancel">Back</button><span class="mute" id="rMsg"></span></div>
+</section>
+
+<div class="row tabs" style="margin-bottom:10px">
+  <button id="tNotes" class="on">Notes</button>
+  <button id="tDisc">Discarded notes <span id="dCount"></span></button>
+</div>
+
+<section id="vNotes">
+  <div class="row" style="margin-bottom:8px">
+    <label for="group" class="mute">Group labeled notes by</label>
+    <select id="group" style="width:auto;margin:0">
+      <option value="none">Nothing (newest first)</option>
+      <option value="date">Date</option>
+      <option value="importance">Importance</option>
+      <option value="topic">Topic</option>
+    </select>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="vDisc" class="hide">
+  <p class="mute">Discarding takes three steps: discard, confirm, then delete permanently. Nothing is erased until the last one.</p>
+  <div id="dlist"></div>
+</section>
+</main>
+
+<div id="modal" class="overlay hide"><div class="card" id="mbox"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
